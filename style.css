@@ -1,0 +1,50 @@
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; }
+html,body { width:100%; height:100%; overflow:hidden; background:#05080d; color:#e8f4ff; font-family:system-ui,Roboto,sans-serif; touch-action:none; overscroll-behavior:none; }
+[hidden] { display:none !important; }
+#game { position:fixed; inset:0; width:100%; height:100%; display:block; }
+
+.screen { position:fixed; inset:0; display:none; flex-direction:column; align-items:center; justify-content:safe center; gap:10px; padding:12px; overflow-y:auto; touch-action:pan-y; z-index:10;
+  background:radial-gradient(ellipse at center, rgba(8,20,34,.55), rgba(3,6,11,.92)); }
+.screen.show { display:flex; }
+#loading { background:#05080d; }
+h1 { font-size:clamp(22px,7vh,46px); letter-spacing:6px; text-align:center; line-height:1.1; font-weight:300; }
+h1 span { font-weight:900; color:#38d6ff; text-shadow:0 0 24px rgba(56,214,255,.6); }
+h2 { letter-spacing:5px; color:#38d6ff; font-size:22px; }
+.sub { font-size:12px; opacity:.7; letter-spacing:2px; text-transform:uppercase; }
+
+.btn { flex-shrink:0; width:min(280px,80vw); padding:clamp(8px,2.6vh,14px); font-size:14px; font-weight:700; letter-spacing:3px; color:#e8f4ff;
+  background:rgba(20,45,70,.75); border:1px solid rgba(56,214,255,.45);
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px); }
+.btn.primary { background:linear-gradient(90deg,#0a84b8,#38d6ff); color:#02131c; }
+.btn:active { transform:scale(.96); }
+
+.emblem { width:60px; height:60px; border:3px solid #38d6ff; transform:rotate(45deg); animation:spin 2s linear infinite; box-shadow:0 0 30px rgba(56,214,255,.5); }
+@keyframes spin { to { transform:rotate(405deg); } }
+.bar { width:min(320px,70vw); height:5px; background:#142434; }
+.bar i { display:block; height:100%; width:0; background:#38d6ff; transition:width .25s; }
+
+.row { display:flex; align-items:center; justify-content:space-between; gap:12px; width:min(440px,95vw); font-size:14px; }
+.seg { display:flex; gap:4px; }
+.seg button { padding:8px 12px; background:#101f30; color:#cfe; border:1px solid #274a66; }
+.seg button.on { background:#38d6ff; color:#02131c; font-weight:700; }
+input[type=range] { width:200px; touch-action:none; accent-color:#38d6ff; }
+
+#hud { position:fixed; inset:0; z-index:5; }
+#stickZone,#lookZone { position:absolute; top:0; bottom:0; touch-action:none; }
+#stickZone { left:0; width:42%; }
+#lookZone { right:0; width:58%; }
+#objective { position:absolute; top:max(8px,env(safe-area-inset-top)); left:max(12px,env(safe-area-inset-left)); padding:8px 14px; display:flex; flex-direction:column; gap:2px; font-size:13px; background:rgba(5,14,24,.65); border-left:3px solid #38d6ff; pointer-events:none; }
+#objective b { font-size:10px; letter-spacing:3px; color:#38d6ff; }
+#timer { font-variant-numeric:tabular-nums; font-weight:700; }
+#stick { position:absolute; left:calc(env(safe-area-inset-left) + 40px); bottom:30px; width:120px; height:120px; border-radius:50%; border:2px solid rgba(255,255,255,.3); background:rgba(0,0,0,.2); pointer-events:none; }
+#stick i { position:absolute; left:34px; top:34px; width:48px; height:48px; border-radius:50%; background:rgba(56,214,255,.7); }
+.ctl { position:absolute; border-radius:50%; border:2px solid rgba(255,255,255,.4); background:rgba(5,18,30,.5); color:#fff; font-weight:700; font-size:11px; touch-action:none; }
+.ctl.on { background:#38d6ff; color:#02131c; }
+#jumpBtn { right:calc(env(safe-area-inset-right) + 28px); bottom:34px; width:84px; height:84px; }
+#sprintBtn { right:calc(env(safe-area-inset-right) + 128px); bottom:22px; width:68px; height:68px; }
+#pauseBtn { right:calc(env(safe-area-inset-right) + 14px); top:10px; width:44px; height:44px; }
+#viewBtn { right:calc(env(safe-area-inset-right) + 68px); top:10px; width:44px; height:44px; font-size:10px; }
+
+#rotate { position:fixed; inset:0; z-index:20; display:none; align-items:center; justify-content:center; flex-direction:column; text-align:center; font-size:22px; background:#05080d; }
+@media (orientation:portrait) { #rotate { display:flex; } }
+#error { position:fixed; inset:0; z-index:30; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; text-align:center; background:#1a0508; }
