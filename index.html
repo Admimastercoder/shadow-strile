@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05080d">
+<title>Operation Shadow Strike</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js" } }
+</script>
+<script>
+  // Shows any error on screen, because phones have no developer console
+  function showError(msg) {
+    var box = document.getElementById('error');
+    if (box) { box.hidden = false; document.getElementById('errorText').textContent = msg; }
+  }
+  window.addEventListener('error', function (e) {
+    showError((e.message || 'A file failed to load') + (e.filename ? ' (' + e.filename.split('/').pop() + ' line ' + e.lineno + ')' : ''));
+  });
+  window.addEventListener('unhandledrejection', function (e) { showError(String(e.reason)); });
+  setTimeout(function () {
+    if (!window.gameStarted) showError('The game did not start. Check your internet and that all 8 files have the exact names and folders.');
+  }, 20000);
+</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<section id="loading" class="screen show">
+  <div class="emblem"></div>
+  <h1>OPERATION<br><span>SHADOW STRIKE</span></h1>
+  <div class="bar"><i id="loadFill"></i></div>
+  <p id="loadText">Starting…</p>
+</section>
+
+<section id="menu" class="screen">
+  <h1>OPERATION<br><span>SHADOW STRIKE</span></h1>
+  <p class="sub">Stage 1 · Training Facility</p>
+  <button class="btn primary" id="playBtn">PLAY TRAINING</button>
+  <button class="btn" id="settingsBtn">SETTINGS</button>
+  <button class="btn" id="fullBtn">FULLSCREEN</button>
+  <p class="sub" id="bestText"></p>
+</section>
+
+<section id="settings" class="screen">
+  <h2>SETTINGS</h2>
+  <div class="row"><span>Graphics</span><div class="seg" data-key="quality"><button data-v="low">Low</button><button data-v="medium">Medium</button><button data-v="high">High</button></div></div>
+  <div class="row"><span>Time of day</span><div class="seg" data-key="time"><button data-v="day">Day</button><button data-v="night">Night</button></div></div>
+  <div class="row"><span>Camera</span><div class="seg" data-key="view"><button data-v="third">3rd person</button><button data-v="first">1st person</button></div></div>
+  <div class="row"><span>Look speed</span><input type="range" id="sens" min="0.4" max="2.5" step="0.1"></div>
+  <button class="btn primary" id="backBtn">BACK</button>
+</section>
+
+<section id="pause" class="screen">
+  <h2>PAUSED</h2>
+  <button class="btn primary" id="resumeBtn">RESUME</button>
+  <button class="btn" id="pauseSettingsBtn">SETTINGS</button>
+  <button class="btn" id="restartBtn">RESTART</button>
+  <button class="btn" id="quitBtn">MAIN MENU</button>
+</section>
+
+<section id="complete" class="screen">
+  <h2>TRAINING COMPLETE</h2>
+  <p id="resultText"></p>
+  <button class="btn primary" id="againBtn">PLAY AGAIN</button>
+  <button class="btn" id="menuBtn">MAIN MENU</button>
+</section>
+
+<div id="hud" hidden>
+  <div id="stickZone"></div>
+  <div id="lookZone"></div>
+  <div id="objective"><b>MISSION</b><span id="objText"></span><span id="timer">0:00.0</span></div>
+  <div id="stick"><i></i></div>
+  <button id="pauseBtn" class="ctl">II</button>
+  <button id="viewBtn" class="ctl">VIEW</button>
+  <button id="sprintBtn" class="ctl">SPRINT</button>
+  <button id="jumpBtn" class="ctl">JUMP</button>
+</div>
+
+<div id="rotate">↻<br>Turn your phone sideways</div>
+<div id="error" hidden><h2>Something went wrong</h2><p id="errorText"></p><button class="btn" onclick="location.reload()">RELOAD</button></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
